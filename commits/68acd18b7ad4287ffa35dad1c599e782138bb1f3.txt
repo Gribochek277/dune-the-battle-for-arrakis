@@ -1,0 +1,30 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: 68acd18b7ad4287ffa35dad1c599e782138bb1f3
+date: 2026-11-28T22:12:13+02:00
+author: RE Workspace <re@localhost>
+branches: main
+
+message:
+The tee's streams outlive the run: a C++ library caches stdout
+The window's input-map, quit-prompt and gamepad checks aborted with glibc's
+"corrupted double-linked list" after their runs finished. play_log_close()
+closed the fopencookie streams and freed their cookies, and a C++ library in the
+process -- libstdc++'s std::cout syncs with the FILE* it cached while the tee
+stood and flushes it from an exit handler -- then read the freed FILE.
+
+Valgrind named it: an invalid read in fflush() from std::ios_base::Init::~Init(),
+the block freed by fclose() in play_log_close(). The tee's streams and cookies
+now live until the process ends, the transcript handle is detached from the
+cookies before the file is closed, and a late write reaches the terminal and no
+closed file. The cost is two FILEs and two cookies for the life of the process.
+
+Checked: valgrind on a windowed run has no invalid read (the only reports left
+are conditional jumps inside RADV), and the three checks that failed --
+python3 tests/test_input_map.py, bash tests/test_quit_prompt.sh,
+python3 tests/test_gamepad.py -- pass.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
