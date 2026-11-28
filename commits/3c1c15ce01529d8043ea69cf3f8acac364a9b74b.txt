@@ -1,0 +1,14 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: 3c1c15ce01529d8043ea69cf3f8acac364a9b74b
+date: 2026-11-28T22:12:27+02:00
+author: RE Workspace <re@localhost>
+branches: main
+
+message:
+wiki: the transcript keeps the newest twenty (D165)
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
