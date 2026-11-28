@@ -1,0 +1,17 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: d72c124be13230740434cac552f037b94f922f6a
+date: 2026-11-28T23:39:07+02:00
+author: RE Workspace <re@localhost>
+branches: main
+
+message:
+docs: the STE audit, five batches merged
+Approved vocabulary, noun clusters, paragraph length and the pair's consistency, page by
+page. Four factual contradictions with the repository fixed (the state version, the
+disassembly counts, the missing eighth name, the drum records). The site is rebuilt.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
