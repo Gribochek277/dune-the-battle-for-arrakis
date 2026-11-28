@@ -1,0 +1,23 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: c44c2f54326be63375d6d4483b75071b68a00b69
+date: 2026-11-29T00:04:02+02:00
+author: RE Workspace <re@localhost>
+branches: main
+
+message:
+Vulkan's window half takes the caller's display; dummy cannot open one
+tests/test_scene_vk.py forced SDL_VIDEODRIVER=dummy for its two window runs and
+expected the Vulkan window to open there. SDL's dummy driver refuses a Vulkan
+window, so the presenter fell back to the surface path, the vk renderer was not
+asked to draw, and the check failed on a host whose Vulkan path is fine -- the
+full gate reported it beside a passing fixture matrix.
+
+The window runs now take the display the caller has (SDL picks wayland or X11),
+and the case says SKIP where there is none; the fixture matrix needs no display
+and still runs. The gate's comment says the same.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
