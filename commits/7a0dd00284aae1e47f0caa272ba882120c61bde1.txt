@@ -1,0 +1,20 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: 7a0dd00284aae1e47f0caa272ba882120c61bde1
+date: 2026-11-29T16:42:14+02:00
+author: pi <pi@localhost>
+branches: main
+
+message:
+docs: rebuild the site from the plain-language wiki
+docs/wiki moves to 25c92eb: all 39 English pages and their Ukrainian pairs
+are rewritten for a reader who does not program. Every fact marker, code
+block, link target and record entry is unchanged, and the two citations the
+rules gate reads are back where the parser looks for them.
+
+docs/html is the rebuild: 144 pages, every link resolving.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
