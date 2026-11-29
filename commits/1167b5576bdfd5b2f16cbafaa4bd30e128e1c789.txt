@@ -1,0 +1,57 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: 1167b5576bdfd5b2f16cbafaa4bd30e128e1c789
+date: 2026-11-30T00:34:52+02:00
+author: RE Workspace <re@localhost>
+branches: main
+
+message:
+ticket 239 variant 2: a box makes the cartridge select its primary
+The bug was one record with two owners: `$FFFFE758`'s position followed the
+selected record, and its shape was a `data_08424A` entry that
+`SetMapScrollPosition` `$002522` re-points only when `$FFFFBF64` changes. The
+port's box wrote `$FFFFC25C` itself, so the shape was never named, and a
+structure's 88x56 frame stayed drawn around a one-cell unit for thirty seconds
+(the owner's session, frames 27 395 to 27 658+).
+
+Variant 2 removes the second owner. A box's commit writes no part of the
+cartridge's selection: it clears the old one in the click's own words, and the
+mission's mouse aims the pointer at the primary's cell centre and posts the
+pad's `A` there -- the mechanism a click already uses. The cartridge's own
+select path writes the record, sets the `+$6` marker and places the bracket, and
+the pass after it names the shape at `$017B50`. The port adopts the answer
+through the bounded wait a click uses (`NEXT_MISSION_SELECTION_ANSWER_POLLS`):
+a second box inside the wait is the newer decision, and an answer that never
+comes leaves the port's set standing, `$FFFFC25C` as the cartridge wrote it, and
+one counted miss on the run's own line (app/play_report.c).
+
+The deliberate change is that a box now marks its primary, which the cartridge
+draws. The documents move with it: mission_selection.h's "a box marks nothing",
+decisions.md D52 (ticket 239 named, no renumbering), the ticket's status, and
+mouse.md with mouse-UKR.md in step, then the site.
+
+Measured on the player's session (`state-27300.bin`, its own `input.pad`,
+`--ram-watch FFFE760`): the state starts with the bug's own pair,
+`$FFFFE760 = $FD0EBBC2` and `$FFFFBF64 = 11`; a box commits at 27 532, the
+cartridge's select path writes `$FFFFC25C = $00FF1E14` at 27 533, and
+`SetMapScrollPosition` names the unit's shape at 27 534 (`pc $002522`,
+`$FD0EB672`). Nothing else writes the art in the 400 frames, and the run reports
+one miss -- the session's first box -- which is the design's own limit and the
+counter's first line.
+
+Gates: `scripts/build.sh` ends `==> OK`; `make -C port test` 148 053 checks, 0
+failures (and the rest); `tests/test_selection_box.sh` (the cursor is the box's
+aim now, `--cursor 73,137`, and the sprite-table check became "the cartridge
+named the unit's entry"), `test_mission_click.sh`, `test_mission_map_view.sh`,
+`test_group_orders.sh` and `test_order_queue.sh` are green -- the queue's check
+now proves the sequence and that no order vanishes instead of counting fires,
+because a queued destination another unit stands on is the cartridge's own rule
+and variant 2 moves the collision tiebreaks (15 fires where the port's write
+gave 18, with the records identical for 388 frames); `bash tests/run_all.sh`
+ends ALL CHECKS PASSED; `python3 scripts/build_docs.py --check`,
+`tests/test_docs.sh` and `tests/test_wiki.sh` are green, with no publish.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
