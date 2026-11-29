@@ -1,0 +1,41 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: 335a740859dcddb98610ab4378619ce0a93a4379
+date: 2026-11-29T21:51:09+02:00
+author: RE Workspace <re@localhost>
+branches: main
+
+message:
+ticket 239: the hook, a replayable session, and the bracket's measurement
+The owner's played session carried the bug and could not be replayed. Three things
+now make it reproducible, and one ticket carries what it measured.
+
+- `--ram-watch ADDRESS` (up to eight, hex) prints one line per write to that
+  work-RAM byte: the frame, the pc, the size and the value. The window's front end
+  installs the machine's own RAM hook, so a state a window run wrote can be watched;
+  `DUNE_WATCH=...` names the addresses through `scripts/play-debug.sh`.
+- `scripts/play-debug.sh` and its `dune-debug` link: the reference launch -- the
+  played arrangement, the GPU picture, `--scroll fast` -- with a `--debug` session,
+  the input timeline, the run's own files and the present log in one folder, bundled
+  when the run ends (docs/wiki/debugging.md, "The reference launch: one word").
+- The session's own recording replays: a pointer pixel outside the picture (a hand in
+  the window's band) is a real state and the reader accepts it, and pointer lines have
+  their own bound (`MDA_POINTER_SCHEDULE_MAX`, 16 384) instead of the pad script's
+  4 096. The owner's file holds 7 341 of them and now replays to within 246 bytes of
+  work RAM at frame 4 200.
+- `docs/tasks/239-one-record-two-owners.md`: the bracket around the cartridge's
+  selection is one record with two halves -- its position follows the selected record
+  (`$01C2B2`, `$017B5E`), its shape is a descriptor index `SetMapScrollPosition`
+  re-points only when the code changes (`$002546`). The port's box writes the pointer,
+  never the code, so a structure's 88x56 frame stays drawn around a single cell for
+  thirty seconds. Two candidate fixes are named with their measured cost, and the
+  port-side one was implemented, measured (the box's thirty seconds became 137 frames)
+  and reverted: it changes the record's art and its sprite-table entry, and ticket
+  148's proof requires a click's frame to be the pad's `A`'s byte for byte.
+- `docs/wiki/disassembly.md` gets its `## Pipeline inputs` audit back: the STE rewrite
+  removed it and `tests/test_pipeline_inputs.py` failed once the wiki was published.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
