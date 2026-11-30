@@ -1,0 +1,14 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: b90168e0b5be380d5eea553750d31b31139d509c
+date: 2026-11-30T18:27:45+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: native-pc-runtime
+
+message:
+port: harvest and refine spice on the native mission clock
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
