@@ -1,0 +1,14 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: 66d3d08b453a4077818bd18ee78e3434bc2bc693
+date: 2026-11-30T15:11:02+02:00
+author: Serhii <36171312+Gribochek277@users.noreply.github.com>
+branches: native-pc-runtime
+
+message:
+port: approach targets before firing in the native mission
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
