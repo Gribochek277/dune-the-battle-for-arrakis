@@ -1,0 +1,25 @@
+repository: serhii/dune-the-battle-for-arrakis
+commit: bcfacb07110fa8518d0f9c87dd5103c83e9faaa8
+date: 2026-11-30T02:15:04+02:00
+author: RE Workspace <re@localhost>
+branches: main
+
+message:
+ticket 240: the first box's answer never comes, and the trace that names why
+The merged variant 2 counts a box whose cartridge answer never came, and on the
+owner's session the first box is one: the aim is right (the cursor record holds
+it, $FFFFC240 is the selection's cell, $FFFFC02C is 1 on the commit's frame) and
+the cartridge's lookup still took its "no unit at this cell" branch ($01771E).
+Delaying the A one poll makes both boxes miss, because the pointer is set after the
+frame runs, so that experiment is reverted and the tree stays variant 2.
+
+The ticket names what the trace must decide -- the record's cell word, the
+cartridge's cell table a frame behind PostUnitToMapCells, or the command pass's own
+schedule -- and its acceptance: box_misses 0 on the committed route, the pad's A
+agreeing on the same cell, and a check that fails if the first box misses again.
+
+---
+Source code is NOT published on GitHub.
+My code is hosted on a private server - this repository only reflects my working activity.
+README (if any) is available in the repo root.
+If you need the code, email: sergeyalpatov1@gmail.com
